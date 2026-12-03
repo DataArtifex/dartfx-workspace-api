@@ -1,7 +1,7 @@
 # =============================================================================
 # Stage 1: Builder (uses uv for fast dependency resolution into /opt/venv)
 # =============================================================================
-FROM dartfx/docker-api-base:latest AS builder
+FROM dartfx/api-base:latest AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 
@@ -19,7 +19,7 @@ RUN uv pip install --no-cache --no-deps .
 # =============================================================================
 # Stage 2: Runtime (hardened non-root image)
 # =============================================================================
-FROM dartfx/docker-api-base:latest
+FROM dartfx/api-base:latest
 
 WORKDIR /app
 

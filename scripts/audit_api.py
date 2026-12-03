@@ -440,12 +440,12 @@ def run_audit(repo_path: Path) -> AuditReport:
         report.add(
             "Dockerfile",
             "Base Image",
-            "dartfx/docker-api-base:latest" in df_txt,
+            "dartfx/api-base:latest" in df_txt,
             "error",
-            "Uses dartfx/docker-api-base:latest"
-            if "dartfx/docker-api-base:latest" in df_txt
-            else "Base image is not dartfx/docker-api-base:latest",
-            "Set FROM dartfx/docker-api-base:latest",
+            "Uses dartfx/api-base:latest"
+            if "dartfx/api-base:latest" in df_txt
+            else "Base image is not dartfx/api-base:latest",
+            "Set FROM dartfx/api-base:latest",
         )
         report.add(
             "Dockerfile",
